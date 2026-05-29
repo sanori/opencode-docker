@@ -1,0 +1,22 @@
+FROM php:8.4-apache-trixie
+
+RUN apt-get update && apt-get upgrade -y \
+ && apt-get install -yq --no-install-recommends \
+    unzip \
+    less locales-all \
+    git \
+    mariadb-server \
+    python3 python-is-python3 \
+    sudo \
+ && adduser --gecos "" --disabled-password --home /home/hosting_users/sanori sanori \
+ && echo "sanori ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/sanori \
+ && chmod 0440 /etc/sudoers.d/sanori
+# && rm -rf /var/lib/apt/lists/*
+
+USER sanori
+
+# Install opencode
+RUN curl -fsSL https://opencode.ai/install | bash
+EXPOSE 4096
+
+WORKDIR /home/hosting_users/sanori

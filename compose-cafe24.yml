@@ -12,9 +12,12 @@ services:
       - "80:80"
       - "4096:4096"
     volumes:
-      - ${PWD:-.}:/home/hosting_users/sanori
+      - ${PWD:-.}:/app
       - ${PWD:-.}/www:/var/www/html
-      - ${PWD:-.}/.opencode_data/local:/home/node/.local
-      - ${PWD:-.}/.opencode_data/config:/home/node/.config
+      - ${PWD:-.}/.opencode_data/local:/home/hosting_users/sanori/.local
+      - ${PWD:-.}/.opencode_data/config:/home/hosting_users/sanori/.config
+    environment:
+      LANG: "ko_KR.UTF-8"
+      LC_ALL: "ko_KR.UTF-8"
     tty: true
     stdin_open: true

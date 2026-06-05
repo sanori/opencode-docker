@@ -19,4 +19,4 @@ USER sanori
 RUN curl -fsSL https://opencode.ai/install | bash
 EXPOSE 4096
 
-WORKDIR /home/hosting_users/sanori
+WORKDIR /app

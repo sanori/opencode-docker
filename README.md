@@ -13,4 +13,5 @@ By running envirionment:
   - TUI: locales-all less
 
 ### Packages required on additional platforms
-- Deno by sh:  dash, curl, ca-certificates, unzip (or 7z)
+- Mise: extrepo to add mise's repository
+- Node.js through mise: libatomic

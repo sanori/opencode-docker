@@ -5,12 +5,14 @@ services:
       args:
         - USER_UID=${UID:-1000}
         - USER_GID=${GID:-1000}
-    image: opencode-deno
+    image: opencode-mise
     user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - ${PWD:-.}:/app
-      - ${PWD:-.}/.opencode_data/local:/home/node/.local
-      - ${PWD:-.}/.opencode_data/config:/home/node/.config
+      - ${PWD:-.}/.opencode_data/local/share/opencode:/home/node/.local/share/opencode
+      - ${PWD:-.}/.opencode_data/local/share/opentui:/home/node/.local/share/opentui
+      - ${PWD:-.}/.opencode_data/local/state/opencode:/home/node/.local/state/opencode
+      - ${PWD:-.}/.opencode_data/config/opencode:/home/node/.config/opencode
     working_dir: /app
     tty: true
     stdin_open: true

@@ -26,7 +26,7 @@ RUN mise use -g node@26 python@3 \
     && echo 'eval "$(mise activate bash)"' >> ~/.bashrc
 
 # Install opencode
-RUN curl -fsSL https://opencode.ai/install | bash
+RUN curl -fsSL https://opencode.ai/v2/install | bash
 
 WORKDIR /app
 

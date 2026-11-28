@@ -9,10 +9,10 @@ services:
     user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - ${PWD:-.}:/app
-      - ${PWD:-.}/.opencode_data/local/share/opencode:/home/node/.local/share/opencode
-      - ${PWD:-.}/.opencode_data/local/share/opentui:/home/node/.local/share/opentui
-      - ${PWD:-.}/.opencode_data/local/state/opencode:/home/node/.local/state/opencode
-      - ${PWD:-.}/.opencode_data/config/opencode:/home/node/.config/opencode
+      - ${PWD:-.}/.opencode_data/local/share/opencode:/home/sanori/.local/share/opencode
+      - ${PWD:-.}/.opencode_data/local/share/opentui:/home/sanori/.local/share/opentui
+      - ${PWD:-.}/.opencode_data/local/state/opencode:/home/sanori/.local/state/opencode
+      - ${PWD:-.}/.opencode_data/config/opencode:/home/sanori/.config/opencode
     working_dir: /app
     tty: true
     stdin_open: true
